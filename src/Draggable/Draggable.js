@@ -611,8 +611,7 @@ export default class Draggable {
       return;
     }
 
-    this.dragging = false;
-
+  
     const dragStopEvent = new DragStopEvent({
       source: this.source,
       originalSource: this.originalSource,
@@ -655,8 +654,7 @@ export default class Draggable {
       );
     }
 
-    this.lastPlacedSource = this.originalSource;
-    this.lastPlacedContainer = this.sourceContainer;
+      this.lastPlacedContainer = this.sourceContainer;
 
     this.placedTimeoutID = setTimeout(() => {
       if (this.lastPlacedSource) {
@@ -671,8 +669,7 @@ export default class Draggable {
         );
       }
 
-      this.lastPlacedSource = null;
-      this.lastPlacedContainer = null;
+          this.lastPlacedContainer = null;
     }, this.options.placedTimeout);
 
     const dragStoppedEvent = new DragStoppedEvent({
@@ -684,9 +681,7 @@ export default class Draggable {
 
     this.trigger(dragStoppedEvent);
 
-    this.source = null;
-    this.originalSource = null;
-    this.currentOverContainer = null;
+        this.currentOverContainer = null;
     this.currentOver = null;
     this.sourceContainer = null;
   }
