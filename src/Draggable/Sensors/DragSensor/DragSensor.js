@@ -188,16 +188,12 @@ export default class DragSensor extends Sensor {
    */
   [onMouseDown](event) {
     // Firefox bug for inputs within draggables https://bugzilla.mozilla.org/show_bug.cgi?id=739071
-    if (event.target && (event.target.form || event.target.contenteditable)) {
-      return;
-    }
+  
 
     const target = event.target;
     this.currentContainer = closest(target, this.containers);
 
-    if (!this.currentContainer) {
-      return;
-    }
+  
 
     if (
       this.options.handle &&
@@ -209,9 +205,7 @@ export default class DragSensor extends Sensor {
 
     const originalSource = closest(target, this.options.draggable);
 
-    if (!originalSource) {
-      return;
-    }
+  
 
     const nativeDraggableElement = closest(
       event.target,
