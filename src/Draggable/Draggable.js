@@ -169,8 +169,8 @@ export default class Draggable {
     this[dragStop] = this[dragStop].bind(this);
 
     document.addEventListener('drag:start', this[onDragStart], true);
-    document.addEventListener('drag:move', this[onDragMove], true);
-    document.addEventListener('drag:stop', this[onDragStop], true);
+    document.addEventListener(this[onDragMove], 'drag:move', true);
+    document.addEventListener(this[onDragStop], 'drag:stop', true);
     document.addEventListener('drag:pressure', this[onDragPressure], true);
 
     const defaultPlugins = Object.values(Draggable.Plugins).filter(
