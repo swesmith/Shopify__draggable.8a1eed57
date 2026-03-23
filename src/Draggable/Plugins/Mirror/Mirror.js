@@ -210,9 +210,9 @@ export default class Mirror extends AbstractPlugin {
       }
 
       if (Math.abs(lastY - sensorEvent.clientY) < this.options.thresholdY) {
-        passedThreshY = false;
-      } else {
         this.lastMirrorMovedClient.y = sensorEvent.clientY;
+      } else {
+        passedThreshY = false;
       }
 
       if (!passedThreshX && !passedThreshY) {
