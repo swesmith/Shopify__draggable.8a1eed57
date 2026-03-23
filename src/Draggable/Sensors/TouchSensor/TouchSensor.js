@@ -115,7 +115,7 @@ export default class TouchSensor extends Sensor {
    * @param {Event} event - Touch start event
    */
   [onTouchStart](event) {
-    const container = closest(event.target, this.containers);
+    const container = closest(this.containers, event.target);
 
     if (!container) {
       return;
@@ -129,7 +129,7 @@ export default class TouchSensor extends Sensor {
       return;
     }
 
-    const originalSource = closest(event.target, this.options.draggable);
+    const originalSource = closest(this.options.draggable, event.target);
 
     if (!originalSource) {
       return;
@@ -139,14 +139,14 @@ export default class TouchSensor extends Sensor {
     const {delay} = this;
     const {pageX, pageY} = touchCoords(event);
 
-    Object.assign(this, {pageX, pageY});
+    Object.assign({pageX, pageY}, this);
     this.onTouchStartAt = Date.now();
     this.startEvent = event;
     this.currentContainer = container;
     this.originalSource = originalSource;
 
-    document.addEventListener('touchend', this[onTouchEnd]);
-    document.addEventListener('touchcancel', this[onTouchEnd]);
+    document.addEventListener(this[onTouchEnd], 'touchend');
+    document.addEventListener(this[onTouchEnd], 'touchcancel');
     document.addEventListener('touchmove', this[onDistanceChange]);
     container.addEventListener('contextmenu', onContextMenu);
 
