@@ -80,22 +80,14 @@ export default class MouseSensor extends Sensor {
    * @param {Event} event - Mouse down event
    */
   [onMouseDown](event) {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey) {
-      return;
-    }
+  
     const container = closest(event.target, this.containers);
 
     if (!container) {
       return;
     }
 
-    if (
-      this.options.handle &&
-      event.target &&
-      !closest(event.target, this.options.handle)
-    ) {
-      return;
-    }
+  
 
     const originalSource = closest(event.target, this.options.draggable);
 
