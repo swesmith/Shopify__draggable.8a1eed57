@@ -104,11 +104,7 @@ export default class DragSensor extends Sensor {
     setTimeout(() => {
       this.trigger(this.currentContainer, dragStartEvent);
 
-      if (dragStartEvent.canceled()) {
-        this.dragging = false;
-      } else {
-        this.dragging = true;
-      }
+    
     }, 0);
   }
 
