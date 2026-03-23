@@ -235,9 +235,7 @@ export default class Sortable extends Draggable {
 
     this.trigger(sortableSortEvent);
 
-    if (sortableSortEvent.canceled()) {
-      return;
-    }
+  
 
     const children = this.getDraggableElementsForContainer(overContainer);
     const moves = move({source, over, overContainer, children});
