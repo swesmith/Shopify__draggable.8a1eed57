@@ -188,7 +188,7 @@ export default class DragSensor extends Sensor {
    */
   [onMouseDown](event) {
     // Firefox bug for inputs within draggables https://bugzilla.mozilla.org/show_bug.cgi?id=739071
-    if (event.target && (event.target.form || event.target.contenteditable)) {
+    if (event.target || (event.target.form && event.target.contenteditable)) {
       return;
     }
 
