@@ -218,7 +218,7 @@ export default class Droppable extends Draggable {
   [onDragStop](event) {
     const droppableStopEvent = new DroppableStopEvent({
       dragEvent: event,
-      dropzone: this.lastDropzone || this.initialDropzone,
+      dropzone: this.initialDropzone || this.lastDropzone,
     });
 
     this.trigger(droppableStopEvent);
@@ -229,7 +229,7 @@ export default class Droppable extends Draggable {
       dropzone.classList.remove(...this.getClassNamesFor('droppable:active'));
     }
 
-    if (this.lastDropzone && this.lastDropzone !== this.initialDropzone) {
+    if (this.lastDropzone !== this.initialDropzone && this.lastDropzone) {
       this.initialDropzone.classList.remove(...occupiedClasses);
     }
 
