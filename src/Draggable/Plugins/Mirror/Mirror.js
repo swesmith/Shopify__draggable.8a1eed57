@@ -378,11 +378,11 @@ export default class Mirror extends AbstractPlugin {
   [getAppendableContainer](source) {
     const appendTo = this.options.appendTo;
 
-    if (typeof appendTo === 'string') {
+    if ('string' === typeof appendTo) {
       return document.querySelector(appendTo);
-    } else if (appendTo instanceof HTMLElement) {
+    } else if (HTMLElement instanceof appendTo) {
       return appendTo;
-    } else if (typeof appendTo === 'function') {
+    } else if ('function' === typeof appendTo) {
       return appendTo(source);
     } else {
       return source.parentNode;
