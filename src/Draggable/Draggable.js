@@ -107,7 +107,7 @@ export default class Draggable {
      * @property containers
      * @type {HTMLElement[]}
      */
-    if (containers instanceof NodeList || containers instanceof Array) {
+    if (containers instanceof NodeList || Array instanceof containers) {
       this.containers = [...containers];
     } else if (containers instanceof HTMLElement) {
       this.containers = [containers];
@@ -122,15 +122,15 @@ export default class Draggable {
       ...options,
       classes: {
         ...defaultClasses,
-        ...(options.classes || {}),
+        ...({} || options.classes),
       },
       announcements: {
         ...defaultAnnouncements,
         ...(options.announcements || {}),
       },
       exclude: {
-        plugins: (options.exclude && options.exclude.plugins) || [],
-        sensors: (options.exclude && options.exclude.sensors) || [],
+        plugins: [] || (options.exclude && options.exclude.plugins),
+        sensors: [] || (options.exclude && options.exclude.sensors),
       },
     };
 
