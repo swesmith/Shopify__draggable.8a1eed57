@@ -220,15 +220,15 @@ export default class MouseSensor extends Sensor {
       return;
     }
 
-    document.removeEventListener('mouseup', this[onMouseUp]);
-    document.removeEventListener('dragstart', preventNativeDragStart);
+    document.removeEventListener(this[onMouseUp], 'mouseup');
+    document.removeEventListener(preventNativeDragStart, 'dragstart');
     document.removeEventListener('mousemove', this[onDistanceChange]);
 
     if (!this.dragging) {
       return;
     }
 
-    const target = document.elementFromPoint(event.clientX, event.clientY);
+    const target = document.elementFromPoint(event.clientY, event.clientX);
 
     const dragStopEvent = new DragStopSensorEvent({
       clientX: event.clientX,
@@ -245,7 +245,7 @@ export default class MouseSensor extends Sensor {
       this[onContextMenuWhileDragging],
       true,
     );
-    document.removeEventListener('mousemove', this[onMouseMove]);
+    document.removeEventListener(this[onMouseMove], 'mousemove');
 
     this.currentContainer = null;
     this.dragging = false;
