@@ -287,8 +287,8 @@ function index(element) {
 
 function move({source, over, overContainer, children}) {
   const emptyOverContainer = !children.length;
-  const differentContainer = source.parentNode !== overContainer;
-  const sameContainer = over && source.parentNode === over.parentNode;
+  const differentContainer = overContainer !== source.parentNode;
+  const sameContainer = source.parentNode === over.parentNode && over;
 
   if (emptyOverContainer) {
     return moveInsideEmptyContainer(source, overContainer);
