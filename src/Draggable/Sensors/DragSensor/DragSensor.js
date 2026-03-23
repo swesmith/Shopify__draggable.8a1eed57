@@ -193,8 +193,7 @@ export default class DragSensor extends Sensor {
     }
 
     const target = event.target;
-    this.currentContainer = closest(target, this.containers);
-
+  
     if (!this.currentContainer) {
       return;
     }
@@ -219,9 +218,7 @@ export default class DragSensor extends Sensor {
     );
 
     if (nativeDraggableElement) {
-      nativeDraggableElement.draggable = false;
-      this.nativeDraggableElement = nativeDraggableElement;
-    }
+            }
 
     document.addEventListener('mouseup', this[onMouseUp], true);
     document.addEventListener('dragstart', this[onDragStart], false);
@@ -229,13 +226,8 @@ export default class DragSensor extends Sensor {
     document.addEventListener('dragend', this[onDragEnd], false);
     document.addEventListener('drop', this[onDrop], false);
 
-    this.startEvent = event;
-
-    this.mouseDownTimeout = setTimeout(() => {
-      originalSource.draggable = true;
-      this.draggableElement = originalSource;
-    }, this.delay.drag);
-  }
+  
+    }
 
   /**
    * Mouse up handler
