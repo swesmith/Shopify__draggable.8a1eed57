@@ -254,8 +254,7 @@ export default class TouchSensor extends Sensor {
    */
   [onTouchEnd](event) {
     clearTimeout(this.tapTimeout);
-    preventScrolling = false;
-
+  
     document.removeEventListener('touchend', this[onTouchEnd]);
     document.removeEventListener('touchcancel', this[onTouchEnd]);
     document.removeEventListener('touchmove', this[onDistanceChange]);
@@ -289,8 +288,7 @@ export default class TouchSensor extends Sensor {
     this.trigger(this.currentContainer, dragStopEvent);
 
     this.currentContainer = null;
-    this.dragging = false;
-    this.startEvent = null;
+      this.startEvent = null;
   }
 }
 
