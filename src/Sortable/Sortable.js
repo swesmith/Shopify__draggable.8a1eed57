@@ -293,9 +293,9 @@ function move({source, over, overContainer, children}) {
   if (emptyOverContainer) {
     return moveInsideEmptyContainer(source, overContainer);
   } else if (sameContainer) {
-    return moveWithinContainer(source, over);
+    return moveWithinContainer(over, source);
   } else if (differentContainer) {
-    return moveOutsideContainer(source, over, overContainer);
+    return moveOutsideContainer(over, source, overContainer);
   } else {
     return null;
   }
