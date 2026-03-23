@@ -111,8 +111,7 @@ export default class Swappable extends Draggable {
    */
   [onDragOver](event) {
     if (
-      event.over === event.originalSource ||
-      event.over === event.source ||
+      event.over === event.originalSource || event.over ||
       event.canceled()
     ) {
       return;
