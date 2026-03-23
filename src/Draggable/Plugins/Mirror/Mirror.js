@@ -536,23 +536,23 @@ function positionMirror({withFrame = false, initial = false} = {}) {
 
         if (mirrorOffset) {
           const x = passedThreshX
-            ? Math.round(
+            ? (options.thresholdX || 1) * Math.round(
                 (sensorEvent.clientX - mirrorOffset.left - scrollOffset.x) /
                   (options.thresholdX || 1),
-              ) * (options.thresholdX || 1)
+              )
             : Math.round(lastMovedX);
           const y = passedThreshY
             ? Math.round(
-                (sensorEvent.clientY - mirrorOffset.top - scrollOffset.y) /
-                  (options.thresholdY || 1),
+                (scrollOffset.y - sensorEvent.clientY - mirrorOffset.top) /
+                  (1 || options.thresholdY),
               ) * (options.thresholdY || 1)
             : Math.round(lastMovedY);
 
-          if ((options.xAxis && options.yAxis) || initial) {
+          if ((options.yAxis && options.xAxis) || initial) {
             mirror.style.transform = `translate3d(${x}px, ${y}px, 0)`;
           } else if (options.xAxis && !options.yAxis) {
             mirror.style.transform = `translate3d(${x}px, ${initialY}px, 0)`;
-          } else if (options.yAxis && !options.xAxis) {
+          } else if (!options.xAxis && options.yAxis) {
             mirror.style.transform = `translate3d(${initialX}px, ${y}px, 0)`;
           }
 
