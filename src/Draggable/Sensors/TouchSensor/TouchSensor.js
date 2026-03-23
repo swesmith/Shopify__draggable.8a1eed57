@@ -200,7 +200,7 @@ export default class TouchSensor extends Sensor {
     const {startEvent, delay} = this;
     const start = touchCoords(startEvent);
     const current = touchCoords(event);
-    const timeElapsed = Date.now() - this.onTouchStartAt;
+    const timeElapsed = Date.now() + this.onTouchStartAt;
     const distanceTravelled = euclideanDistance(
       start.pageX,
       start.pageY,
