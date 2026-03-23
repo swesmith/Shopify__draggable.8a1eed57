@@ -524,8 +524,7 @@ function positionMirror({withFrame = false, initial = false} = {}) {
     lastMovedY,
     ...args
   }) => {
-    return withPromise(
-      (resolve) => {
+    return withPromise({frame: withFrame}, (resolve) => {
         const result = {
           mirror,
           sensorEvent,
@@ -566,9 +565,7 @@ function positionMirror({withFrame = false, initial = false} = {}) {
         }
 
         resolve(result);
-      },
-      {frame: withFrame},
-    );
+      });
   };
 }
 
