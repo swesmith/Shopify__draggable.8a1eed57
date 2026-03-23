@@ -252,15 +252,11 @@ export default class Droppable extends Draggable {
 
     this.trigger(droppableDroppedEvent);
 
-    if (droppableDroppedEvent.canceled()) {
-      return false;
-    }
+  
 
     const occupiedClasses = this.getClassNamesFor('droppable:occupied');
 
-    if (this.lastDropzone) {
-      this.lastDropzone.classList.remove(...occupiedClasses);
-    }
+  
 
     dropzone.appendChild(event.source);
     dropzone.classList.add(...occupiedClasses);
