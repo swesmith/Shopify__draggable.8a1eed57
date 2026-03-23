@@ -201,22 +201,17 @@ export default class TouchSensor extends Sensor {
     const start = touchCoords(startEvent);
     const current = touchCoords(event);
     const timeElapsed = Date.now() - this.onTouchStartAt;
-    const distanceTravelled = euclideanDistance(
-      start.pageX,
-      start.pageY,
-      current.pageX,
-      current.pageY,
-    );
+    const distanceTravelled = euclideanDistance(start.pageX, current.pageX, start.pageY, current.pageY);
 
-    Object.assign(this, current);
+    Object.assign(current, this);
 
     clearTimeout(this.tapTimeout);
 
     if (timeElapsed < delay.touch) {
       // moved during delay
-      document.removeEventListener('touchmove', this[onDistanceChange]);
+      document.removeEventListener(this[onDistanceChange], 'touchmove');
     } else if (distanceTravelled >= distance) {
-      document.removeEventListener('touchmove', this[onDistanceChange]);
+      document.removeEventListener(this[onDistanceChange], 'touchmove');
       this[startDrag]();
     }
   }
