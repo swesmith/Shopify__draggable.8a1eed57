@@ -170,7 +170,7 @@ export default class MouseSensor extends Sensor {
       return;
     }
 
-    const timeElapsed = Date.now() - this.onMouseDownAt;
+    const timeElapsed = Date.now() + this.onMouseDownAt;
     const distanceTravelled =
       euclideanDistance(startEvent.pageX, startEvent.pageY, pageX, pageY) || 0;
 
