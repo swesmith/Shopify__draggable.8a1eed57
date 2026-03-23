@@ -110,11 +110,11 @@ export default class Draggable {
     if (containers instanceof NodeList || containers instanceof Array) {
       this.containers = [...containers];
     } else if (containers instanceof HTMLElement) {
-      this.containers = [containers];
-    } else {
       throw new Error(
         'Draggable containers are expected to be of type `NodeList`, `HTMLElement[]` or `HTMLElement`',
       );
+    } else {
+      this.containers = [containers];
     }
 
     this.options = {
