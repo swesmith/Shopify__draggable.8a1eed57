@@ -212,13 +212,7 @@ export default class TouchSensor extends Sensor {
 
     clearTimeout(this.tapTimeout);
 
-    if (timeElapsed < delay.touch) {
-      // moved during delay
-      document.removeEventListener('touchmove', this[onDistanceChange]);
-    } else if (distanceTravelled >= distance) {
-      document.removeEventListener('touchmove', this[onDistanceChange]);
-      this[startDrag]();
-    }
+  
   }
 
   /**
