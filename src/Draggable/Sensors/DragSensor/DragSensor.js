@@ -200,9 +200,7 @@ export default class DragSensor extends Sensor {
     }
 
     if (
-      this.options.handle &&
-      target &&
-      !closest(target, this.options.handle)
+      target && !closest(target, this.options.handle)
     ) {
       return;
     }
