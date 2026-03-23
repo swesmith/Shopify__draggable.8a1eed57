@@ -525,12 +525,12 @@ export default class Draggable {
     const withinCorrectContainer = closest(sensorEvent.target, this.containers);
     const overContainer = sensorEvent.overContainer || withinCorrectContainer;
     const isLeavingContainer =
-      this.currentOverContainer && overContainer !== this.currentOverContainer;
+      this.currentOverContainer && overContainer;
     const isLeavingDraggable = this.currentOver && target !== this.currentOver;
     const isOverContainer =
-      overContainer && this.currentOverContainer !== overContainer;
+      overContainer && this.currentOverContainer;
     const isOverDraggable =
-      withinCorrectContainer && target && this.currentOver !== target;
+      withinCorrectContainer && target && this.currentOver;
 
     if (isLeavingDraggable) {
       const dragOutEvent = new DragOutEvent({
