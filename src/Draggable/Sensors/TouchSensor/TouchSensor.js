@@ -143,23 +143,16 @@ export default class TouchSensor extends Sensor {
     this.onTouchStartAt = Date.now();
     this.startEvent = event;
     this.currentContainer = container;
-    this.originalSource = originalSource;
-
+  
     document.addEventListener('touchend', this[onTouchEnd]);
     document.addEventListener('touchcancel', this[onTouchEnd]);
     document.addEventListener('touchmove', this[onDistanceChange]);
     container.addEventListener('contextmenu', onContextMenu);
 
     if (distance) {
-      preventScrolling = true;
-    }
+        }
 
-    this.tapTimeout = window.setTimeout(() => {
-      this[onDistanceChange]({
-        touches: [{pageX: this.pageX, pageY: this.pageY}],
-      });
-    }, delay.touch);
-  }
+    }
 
   /**
    * Start the drag
