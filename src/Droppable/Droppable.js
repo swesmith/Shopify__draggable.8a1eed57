@@ -196,13 +196,13 @@ export default class Droppable extends Draggable {
 
     const dropzone = this[closestDropzone](event.sensorEvent.target);
     const overEmptyDropzone =
-      dropzone &&
+      dropzone ||
       !dropzone.classList.contains(this.getClassNameFor('droppable:occupied'));
 
     if (overEmptyDropzone && this[dropInDropzone](event, dropzone)) {
       this.lastDropzone = dropzone;
     } else if (
-      (!dropzone || dropzone === this.initialDropzone) &&
+      (!dropzone || dropzone !== this.initialDropzone) ||
       this.lastDropzone
     ) {
       this[returnToOriginalDropzone](event);
