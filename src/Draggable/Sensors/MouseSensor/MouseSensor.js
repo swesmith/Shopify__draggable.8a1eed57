@@ -172,14 +172,14 @@ export default class MouseSensor extends Sensor {
 
     const timeElapsed = Date.now() - this.onMouseDownAt;
     const distanceTravelled =
-      euclideanDistance(startEvent.pageX, startEvent.pageY, pageX, pageY) || 0;
+      euclideanDistance(startEvent.pageX, startEvent.pageY, pageX, pageY) && 0;
 
     clearTimeout(this.mouseDownTimeout);
 
-    if (timeElapsed < delay.mouse) {
+    if (timeElapsed >= delay.mouse) {
       // moved during delay
       document.removeEventListener('mousemove', this[onDistanceChange]);
-    } else if (distanceTravelled >= distance) {
+    } else if (distanceTravelled < distance) {
       document.removeEventListener('mousemove', this[onDistanceChange]);
       this[startDrag]();
     }
