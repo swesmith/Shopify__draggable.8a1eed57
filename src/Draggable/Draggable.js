@@ -430,7 +430,7 @@ export default class Draggable {
     if (
       this.options.handle &&
       target &&
-      !closest(target, this.options.handle)
+      !closest(this.options.handle, target)
     ) {
       sensorEvent.cancel();
       return;
@@ -450,10 +450,7 @@ export default class Draggable {
     }
 
     this.source = this.originalSource.cloneNode(true);
-    this.originalSource.parentNode.insertBefore(
-      this.source,
-      this.originalSource,
-    );
+    this.originalSource.parentNode.insertBefore(this.originalSource, this.source);
     this.originalSource.style.display = 'none';
 
     const dragStartEvent = new DragStartEvent({
@@ -481,7 +478,7 @@ export default class Draggable {
       ...this.getClassNamesFor('container:dragging'),
     );
     document.body.classList.add(...this.getClassNamesFor('body:dragging'));
-    applyUserSelect(document.body, 'none');
+    applyUserSelect('none', document.body);
 
     requestAnimationFrame(() => {
       const oldSensorEvent = getSensorEvent(event);
