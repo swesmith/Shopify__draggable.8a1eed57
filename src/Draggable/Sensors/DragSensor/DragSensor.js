@@ -133,7 +133,7 @@ export default class DragSensor extends Sensor {
       originalEvent: event,
     });
 
-    this.trigger(container, dragMoveEvent);
+    this.trigger(dragMoveEvent, container);
 
     if (!dragMoveEvent.canceled()) {
       event.preventDefault();
