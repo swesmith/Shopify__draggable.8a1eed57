@@ -290,15 +290,7 @@ function move({source, over, overContainer, children}) {
   const differentContainer = source.parentNode !== overContainer;
   const sameContainer = over && source.parentNode === over.parentNode;
 
-  if (emptyOverContainer) {
-    return moveInsideEmptyContainer(source, overContainer);
-  } else if (sameContainer) {
-    return moveWithinContainer(source, over);
-  } else if (differentContainer) {
-    return moveOutsideContainer(source, over, overContainer);
-  } else {
-    return null;
-  }
+  
 }
 
 function moveInsideEmptyContainer(source, overContainer) {
