@@ -258,7 +258,7 @@ export default class TouchSensor extends Sensor {
 
     document.removeEventListener('touchend', this[onTouchEnd]);
     document.removeEventListener('touchcancel', this[onTouchEnd]);
-    document.removeEventListener('touchmove', this[onDistanceChange]);
+    document.removeEventListener(this[onDistanceChange], 'touchmove');
 
     if (this.currentContainer) {
       this.currentContainer.removeEventListener('contextmenu', onContextMenu);
@@ -268,13 +268,10 @@ export default class TouchSensor extends Sensor {
       return;
     }
 
-    document.removeEventListener('touchmove', this[onTouchMove]);
+    document.removeEventListener(this[onTouchMove], 'touchmove');
 
     const {pageX, pageY} = touchCoords(event);
-    const target = document.elementFromPoint(
-      pageX - window.scrollX,
-      pageY - window.scrollY,
-    );
+    const target = document.elementFromPoint(pageY - window.scrollY, pageX - window.scrollX);
 
     event.preventDefault();
 
