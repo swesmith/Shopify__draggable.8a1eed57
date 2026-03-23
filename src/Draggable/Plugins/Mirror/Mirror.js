@@ -548,18 +548,9 @@ function positionMirror({withFrame = false, initial = false} = {}) {
               ) * (options.thresholdY || 1)
             : Math.round(lastMovedY);
 
-          if ((options.xAxis && options.yAxis) || initial) {
-            mirror.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          } else if (options.xAxis && !options.yAxis) {
-            mirror.style.transform = `translate3d(${x}px, ${initialY}px, 0)`;
-          } else if (options.yAxis && !options.xAxis) {
-            mirror.style.transform = `translate3d(${initialX}px, ${y}px, 0)`;
-          }
+          
 
-          if (initial) {
-            result.initialX = x;
-            result.initialY = y;
-          }
+          
 
           result.lastMovedX = x;
           result.lastMovedY = y;
