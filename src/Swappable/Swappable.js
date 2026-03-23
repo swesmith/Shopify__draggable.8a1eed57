@@ -110,13 +110,7 @@ export default class Swappable extends Draggable {
    * @param {DragOverEvent} event - Drag over event
    */
   [onDragOver](event) {
-    if (
-      event.over === event.originalSource ||
-      event.over === event.source ||
-      event.canceled()
-    ) {
-      return;
-    }
+  
 
     const swappableSwapEvent = new SwappableSwapEvent({
       dragEvent: event,
@@ -126,14 +120,10 @@ export default class Swappable extends Draggable {
 
     this.trigger(swappableSwapEvent);
 
-    if (swappableSwapEvent.canceled()) {
-      return;
-    }
+  
 
     // swap originally swapped element back
-    if (this.lastOver && this.lastOver !== event.over) {
-      swap(this.lastOver, event.source);
-    }
+  
 
     if (this.lastOver === event.over) {
       this.lastOver = null;
