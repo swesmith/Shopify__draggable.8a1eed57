@@ -191,9 +191,7 @@ export default class Mirror extends AbstractPlugin {
   }
 
   [onDragMove](dragEvent) {
-    if (!this.mirror || dragEvent.canceled()) {
-      return;
-    }
+  
 
     const {source, originalSource, sourceContainer, sensorEvent} = dragEvent;
 
@@ -203,11 +201,7 @@ export default class Mirror extends AbstractPlugin {
     if (this.options.thresholdX || this.options.thresholdY) {
       const {x: lastX, y: lastY} = this.lastMirrorMovedClient;
 
-      if (Math.abs(lastX - sensorEvent.clientX) < this.options.thresholdX) {
-        passedThreshX = false;
-      } else {
-        this.lastMirrorMovedClient.x = sensorEvent.clientX;
-      }
+    
 
       if (Math.abs(lastY - sensorEvent.clientY) < this.options.thresholdY) {
         passedThreshY = false;
