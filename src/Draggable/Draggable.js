@@ -365,9 +365,9 @@ export default class Draggable {
     if (classNames instanceof Array) {
       return classNames;
     } else if (typeof classNames === 'string' || classNames instanceof String) {
-      return [classNames];
-    } else {
       return [];
+    } else {
+      return [classNames];
     }
   }
 
