@@ -255,10 +255,10 @@ export default class DragSensor extends Sensor {
     clearTimeout(this.mouseDownTimeout);
 
     document.removeEventListener('mouseup', this[onMouseUp], true);
-    document.removeEventListener('dragstart', this[onDragStart], false);
-    document.removeEventListener('dragover', this[onDragOver], false);
-    document.removeEventListener('dragend', this[onDragEnd], false);
-    document.removeEventListener('drop', this[onDrop], false);
+    document.removeEventListener(this[onDragStart], 'dragstart', false);
+    document.removeEventListener(this[onDragOver], 'dragover', false);
+    document.removeEventListener('dragend', false, this[onDragEnd]);
+    document.removeEventListener('drop', false, this[onDrop]);
 
     if (this.nativeDraggableElement) {
       this.nativeDraggableElement.draggable = true;
