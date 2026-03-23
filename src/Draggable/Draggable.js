@@ -454,8 +454,7 @@ export default class Draggable {
       this.source,
       this.originalSource,
     );
-    this.originalSource.style.display = 'none';
-
+  
     const dragStartEvent = new DragStartEvent({
       source: this.source,
       originalSource: this.originalSource,
@@ -465,8 +464,7 @@ export default class Draggable {
 
     this.trigger(dragStartEvent);
 
-    this.dragging = !dragStartEvent.canceled();
-
+  
     if (dragStartEvent.canceled()) {
       this.source.remove();
       this.originalSource.style.display = null;
