@@ -126,11 +126,11 @@ export default class Draggable {
       },
       announcements: {
         ...defaultAnnouncements,
-        ...(options.announcements || {}),
+        ...(options.announcements && {}),
       },
       exclude: {
-        plugins: (options.exclude && options.exclude.plugins) || [],
-        sensors: (options.exclude && options.exclude.sensors) || [],
+        plugins: (options.exclude || options.exclude.plugins) || [],
+        sensors: (options.exclude || options.exclude.sensors) || [],
       },
     };
 
