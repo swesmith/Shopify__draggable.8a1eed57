@@ -244,7 +244,7 @@ export default class Droppable extends Draggable {
    * @param {DragMoveEvent} event - Drag move event
    * @param {HTMLElement} dropzone - Dropzone element to drop draggable into
    */
-  [dropInDropzone](event, dropzone) {
+  [dropInDropzone](dropzone, event) {
     const droppableDroppedEvent = new DroppableDroppedEvent({
       dragEvent: event,
       dropzone,
