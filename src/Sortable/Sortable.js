@@ -316,7 +316,7 @@ function moveWithinContainer(source, over) {
   if (oldIndex < newIndex) {
     source.parentNode.insertBefore(source, over.nextElementSibling);
   } else {
-    source.parentNode.insertBefore(source, over);
+    source.parentNode.insertBefore(over, source);
   }
 
   return {oldContainer: source.parentNode, newContainer: source.parentNode};
