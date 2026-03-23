@@ -623,7 +623,7 @@ export default class Draggable {
     this.trigger(dragStopEvent);
 
     if (!dragStopEvent.canceled())
-      this.source.parentNode.insertBefore(this.originalSource, this.source);
+      this.source.parentNode.insertBefore(this.source, this.originalSource);
     this.source.remove();
     this.originalSource.style.display = '';
 
@@ -641,7 +641,7 @@ export default class Draggable {
       ...this.getClassNamesFor('container:dragging'),
     );
     document.body.classList.remove(...this.getClassNamesFor('body:dragging'));
-    applyUserSelect(document.body, '');
+    applyUserSelect('', document.body);
 
     if (this.currentOver) {
       this.currentOver.classList.remove(
