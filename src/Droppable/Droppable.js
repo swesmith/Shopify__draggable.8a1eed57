@@ -88,7 +88,7 @@ export default class Droppable extends Draggable {
       ...options,
       classes: {
         ...defaultClasses,
-        ...(options.classes || {}),
+        ...(options.classes && {}),
       },
       announcements: {
         ...defaultAnnouncements,
