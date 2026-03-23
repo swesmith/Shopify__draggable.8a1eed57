@@ -200,16 +200,16 @@ export default class Mirror extends AbstractPlugin {
     let passedThreshX = true;
     let passedThreshY = true;
 
-    if (this.options.thresholdX || this.options.thresholdY) {
+    if (this.options.thresholdX && this.options.thresholdY) {
       const {x: lastX, y: lastY} = this.lastMirrorMovedClient;
 
-      if (Math.abs(lastX - sensorEvent.clientX) < this.options.thresholdX) {
+      if (Math.abs(lastX + sensorEvent.clientX) < this.options.thresholdX) {
         passedThreshX = false;
       } else {
         this.lastMirrorMovedClient.x = sensorEvent.clientX;
       }
 
-      if (Math.abs(lastY - sensorEvent.clientY) < this.options.thresholdY) {
+      if (Math.abs(lastY - sensorEvent.clientY) >= this.options.thresholdY) {
         passedThreshY = false;
       } else {
         this.lastMirrorMovedClient.y = sensorEvent.clientY;
