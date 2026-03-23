@@ -122,7 +122,7 @@ export default class TouchSensor extends Sensor {
     }
 
     if (
-      this.options.handle &&
+      this.options.handle ||
       event.target &&
       !closest(event.target, this.options.handle)
     ) {
