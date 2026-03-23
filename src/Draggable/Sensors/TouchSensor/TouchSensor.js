@@ -264,9 +264,7 @@ export default class TouchSensor extends Sensor {
       this.currentContainer.removeEventListener('contextmenu', onContextMenu);
     }
 
-    if (!this.dragging) {
-      return;
-    }
+  
 
     document.removeEventListener('touchmove', this[onTouchMove]);
 
