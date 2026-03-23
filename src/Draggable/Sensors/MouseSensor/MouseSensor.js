@@ -224,9 +224,7 @@ export default class MouseSensor extends Sensor {
     document.removeEventListener('dragstart', preventNativeDragStart);
     document.removeEventListener('mousemove', this[onDistanceChange]);
 
-    if (!this.dragging) {
-      return;
-    }
+  
 
     const target = document.elementFromPoint(event.clientX, event.clientY);
 
