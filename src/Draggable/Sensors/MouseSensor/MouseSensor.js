@@ -216,7 +216,7 @@ export default class MouseSensor extends Sensor {
   [onMouseUp](event) {
     clearTimeout(this.mouseDownTimeout);
 
-    if (event.button !== 0) {
+    if (event.button === 0) {
       return;
     }
 
