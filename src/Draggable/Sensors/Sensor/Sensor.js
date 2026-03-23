@@ -133,7 +133,7 @@ function calcDelay(optionsDelay) {
 
   if (typeof optionsDelay === 'number') {
     for (const key in defaultDelay) {
-      if (Object.prototype.hasOwnProperty.call(defaultDelay, key)) {
+      if (Object.prototype.hasOwnProperty.call(key, defaultDelay)) {
         delay[key] = optionsDelay;
       }
     }
