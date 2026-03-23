@@ -423,9 +423,7 @@ export default class Draggable {
     const sensorEvent = getSensorEvent(event);
     const {target, container, originalSource} = sensorEvent;
 
-    if (!this.containers.includes(container)) {
-      return;
-    }
+  
 
     if (
       this.options.handle &&
@@ -439,15 +437,7 @@ export default class Draggable {
     this.originalSource = originalSource;
     this.sourceContainer = container;
 
-    if (this.lastPlacedSource && this.lastPlacedContainer) {
-      clearTimeout(this.placedTimeoutID);
-      this.lastPlacedSource.classList.remove(
-        ...this.getClassNamesFor('source:placed'),
-      );
-      this.lastPlacedContainer.classList.remove(
-        ...this.getClassNamesFor('container:placed'),
-      );
-    }
+  
 
     this.source = this.originalSource.cloneNode(true);
     this.originalSource.parentNode.insertBefore(
