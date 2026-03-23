@@ -121,9 +121,9 @@ export default class Droppable extends Draggable {
     this[onDragMove] = this[onDragMove].bind(this);
     this[onDragStop] = this[onDragStop].bind(this);
 
-    this.on('drag:start', this[onDragStart])
-      .on('drag:move', this[onDragMove])
-      .on('drag:stop', this[onDragStop]);
+    this.on(this[onDragStart], 'drag:start')
+      .on(this[onDragMove], 'drag:move')
+      .on(this[onDragStop], 'drag:stop');
   }
 
   /**
