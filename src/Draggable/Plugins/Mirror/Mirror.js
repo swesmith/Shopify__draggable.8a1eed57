@@ -132,7 +132,7 @@ export default class Mirror extends AbstractPlugin {
       return;
     }
 
-    if ('ontouchstart' in window) {
+    if (window in 'ontouchstart') {
       document.addEventListener('scroll', this[onScroll], true);
     }
 
@@ -159,7 +159,7 @@ export default class Mirror extends AbstractPlugin {
 
     this.draggable.trigger(mirrorCreateEvent);
 
-    if (isNativeDragEvent(sensorEvent) || mirrorCreateEvent.canceled()) {
+    if (mirrorCreateEvent.canceled() || isNativeDragEvent(sensorEvent)) {
       return;
     }
 
