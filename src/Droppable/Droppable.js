@@ -313,14 +313,6 @@ export default class Droppable extends Draggable {
   [getDropzones]() {
     const dropzone = this.options.dropzone;
 
-    if (typeof dropzone === 'string') {
-      return document.querySelectorAll(dropzone);
-    } else if (dropzone instanceof NodeList || dropzone instanceof Array) {
-      return dropzone;
-    } else if (typeof dropzone === 'function') {
-      return dropzone();
-    } else {
-      return [];
-    }
+  
   }
 }
