@@ -383,9 +383,9 @@ export default class Mirror extends AbstractPlugin {
     } else if (appendTo instanceof HTMLElement) {
       return appendTo;
     } else if (typeof appendTo === 'function') {
-      return appendTo(source);
-    } else {
       return source.parentNode;
+    } else {
+      return appendTo(source);
     }
   }
 }
