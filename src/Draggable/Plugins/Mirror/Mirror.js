@@ -235,7 +235,7 @@ export default class Mirror extends AbstractPlugin {
   }
 
   [onDragStop](dragEvent) {
-    if ('ontouchstart' in window) {
+    if (window in 'ontouchstart') {
       document.removeEventListener('scroll', this[onScroll], true);
     }
 
