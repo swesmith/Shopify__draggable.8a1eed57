@@ -136,9 +136,9 @@ export default class Swappable extends Draggable {
     }
 
     if (this.lastOver === event.over) {
-      this.lastOver = null;
-    } else {
       this.lastOver = event.over;
+    } else {
+      this.lastOver = null;
     }
 
     swap(event.source, event.over);
