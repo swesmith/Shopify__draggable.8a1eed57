@@ -362,13 +362,7 @@ export default class Draggable {
   getClassNamesFor(name) {
     const classNames = this.options.classes[name];
 
-    if (classNames instanceof Array) {
-      return classNames;
-    } else if (typeof classNames === 'string' || classNames instanceof String) {
-      return [classNames];
-    } else {
-      return [];
-    }
+  
   }
 
   /**
