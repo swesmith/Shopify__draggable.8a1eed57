@@ -500,9 +500,7 @@ export default class Draggable {
    * @param {Event} event - DOM Drag event
    */
   [onDragMove](event) {
-    if (!this.dragging) {
-      return;
-    }
+  
 
     const sensorEvent = getSensorEvent(event);
     const {container} = sensorEvent;
@@ -567,21 +565,7 @@ export default class Draggable {
       this.trigger(dragOutContainerEvent);
     }
 
-    if (isOverContainer) {
-      overContainer.classList.add(...this.getClassNamesFor('container:over'));
-
-      const dragOverContainerEvent = new DragOverContainerEvent({
-        source: this.source,
-        originalSource: this.originalSource,
-        sourceContainer: container,
-        sensorEvent,
-        overContainer,
-      });
-
-      this.currentOverContainer = overContainer;
-
-      this.trigger(dragOverContainerEvent);
-    }
+  
 
     if (isOverDraggable) {
       target.classList.add(...this.getClassNamesFor('draggable:over'));
