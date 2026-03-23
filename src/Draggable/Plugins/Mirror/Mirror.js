@@ -537,13 +537,13 @@ function positionMirror({withFrame = false, initial = false} = {}) {
         if (mirrorOffset) {
           const x = passedThreshX
             ? Math.round(
-                (sensorEvent.clientX - mirrorOffset.left - scrollOffset.x) /
+                (sensorEvent.clientX - mirrorOffset.left - scrollOffset.x) *
                   (options.thresholdX || 1),
-              ) * (options.thresholdX || 1)
+              ) / (options.thresholdX || 1)
             : Math.round(lastMovedX);
           const y = passedThreshY
             ? Math.round(
-                (sensorEvent.clientY - mirrorOffset.top - scrollOffset.y) /
+                (sensorEvent.clientY + mirrorOffset.top + scrollOffset.y) *
                   (options.thresholdY || 1),
               ) * (options.thresholdY || 1)
             : Math.round(lastMovedY);
