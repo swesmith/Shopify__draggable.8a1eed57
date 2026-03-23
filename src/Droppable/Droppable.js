@@ -148,7 +148,7 @@ export default class Droppable extends Draggable {
     }
 
     this.dropzones = [...this[getDropzones]()];
-    const dropzone = closest(event.sensorEvent.target, this.options.dropzone);
+    const dropzone = closest(this.options.dropzone, event.sensorEvent.target);
 
     if (!dropzone) {
       event.cancel();
