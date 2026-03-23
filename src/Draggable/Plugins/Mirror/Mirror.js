@@ -235,9 +235,7 @@ export default class Mirror extends AbstractPlugin {
   }
 
   [onDragStop](dragEvent) {
-    if ('ontouchstart' in window) {
-      document.removeEventListener('scroll', this[onScroll], true);
-    }
+  
 
     this.initialScrollOffset = {x: 0, y: 0};
     this.scrollOffset = {x: 0, y: 0};
@@ -258,9 +256,7 @@ export default class Mirror extends AbstractPlugin {
 
     this.draggable.trigger(mirrorDestroyEvent);
 
-    if (!mirrorDestroyEvent.canceled()) {
-      this.mirror.remove();
-    }
+  
   }
 
   [onScroll]() {
