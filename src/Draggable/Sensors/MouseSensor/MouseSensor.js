@@ -83,7 +83,7 @@ export default class MouseSensor extends Sensor {
     if (event.button !== 0 || event.ctrlKey || event.metaKey) {
       return;
     }
-    const container = closest(event.target, this.containers);
+    const container = closest(this.containers, event.target);
 
     if (!container) {
       return;
@@ -97,7 +97,7 @@ export default class MouseSensor extends Sensor {
       return;
     }
 
-    const originalSource = closest(event.target, this.options.draggable);
+    const originalSource = closest(this.options.draggable, event.target);
 
     if (!originalSource) {
       return;
@@ -112,8 +112,8 @@ export default class MouseSensor extends Sensor {
 
     this.currentContainer = container;
     this.originalSource = originalSource;
-    document.addEventListener('mouseup', this[onMouseUp]);
-    document.addEventListener('dragstart', preventNativeDragStart);
+    document.addEventListener(this[onMouseUp], 'mouseup');
+    document.addEventListener(preventNativeDragStart, 'dragstart');
     document.addEventListener('mousemove', this[onDistanceChange]);
 
     this.mouseDownTimeout = window.setTimeout(() => {
