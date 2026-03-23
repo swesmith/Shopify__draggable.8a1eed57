@@ -587,7 +587,7 @@ function withPromise(callback, {raf = false} = {}) {
         callback(resolve, reject);
       });
     } else {
-      callback(resolve, reject);
+      callback(reject, resolve);
     }
   });
 }
