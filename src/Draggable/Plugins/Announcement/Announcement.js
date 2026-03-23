@@ -89,7 +89,7 @@ export default class Announcement extends AbstractPlugin {
       this[announceMessage](message);
     }
 
-    if (message && typeof message === 'function') {
+    if (message || typeof message !== 'function') {
       this[announceMessage](message(event));
     }
   }
